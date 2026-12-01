@@ -1,52 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hoops!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Spray+Paint&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoops! Find a live court in NYC</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body data-page="home">
-<div class="app">
-  <header class="hero">
-    <div class="hero-inner">
-      <p class="logo">Hoops!</p>
-      <p class="welcome" id="welcome">Welcome to Hoops!</p>
-    </div>
+<body>
+
+  <header>
+    <h1>Hoops!</h1>
+    <p>Find a live basketball court in New York City.</p>
   </header>
 
-  <div class="search-wrap">
-    <input id="search" type="search" placeholder="Search a park..." autocomplete="off" />
+  <div class="wrap">
+
+    <section class="box" id="auth-forms">
+      <div class="forms">
+        <form id="login-form">
+          <h2>Log in</h2>
+          <label>Email
+            <input type="email" id="login-email" required>
+          </label>
+          <label>Password
+            <input type="password" id="login-password" required>
+          </label>
+          <button type="submit">Log in</button>
+        </form>
+
+        <form id="signup-form">
+          <h2>Sign up</h2>
+          <label>User name
+            <input type="text" id="signup-username" required>
+          </label>
+          <label>Email
+            <input type="email" id="signup-email" required>
+          </label>
+          <label>Password
+            <input type="password" id="signup-password" required>
+          </label>
+          <button type="submit">Sign up</button>
+        </form>
+      </div>
+      <p class="message" id="auth-message"></p>
+    </section>
+
+    <section class="box" id="auth-status" hidden>
+      <p>Logged in as <strong id="auth-username"></strong>
+        <button type="button" id="logout-button">Log out</button>
+      </p>
+      <p class="message" id="status-message"></p>
+    </section>
+
+    <section>
+      <input type="text" id="search" placeholder="Search by court name, borough, or cross streets">
+      <p class="legend">
+        Traffic in the last 30 minutes:
+        <span class="level-quiet">quiet</span>,
+        <span class="level-warming">warming up (3 or more)</span>,
+        <span class="level-busy">busy (6 or more)</span>,
+        <span class="level-packed">packed (10 or more)</span>
+      </p>
+      <p class="message" id="ping-message"></p>
+      <div class="grid" id="courts"></div>
+    </section>
+
   </div>
 
-  <h2 class="section-title">Choose your park now</h2>
-  <p class="section-sub">Live traffic from players at the courts. Pick a run before you leave the house.</p>
-
-  <div id="park-list"></div>
-
-  <nav class="tabbar">
-    <a href="index.html" data-page="home">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
-      Home
-    </a>
-    <a href="courts.html" data-page="courts">
-      <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-      Courts
-    </a>
-    <a href="profile.html" data-page="profile">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-      Profile
-    </a>
-    <a href="settings.html" data-page="settings">
-      <svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
-      Settings
-    </a>
-  </nav>
-</div>
-<script src="js/common.js"></script>
-<script src="js/app.js"></script>
+  <script src="/js/main.js"></script>
 </body>
 </html>

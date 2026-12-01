@@ -1,59 +1,41 @@
 # Hoops!
 
-**Live site:** https://hoops-ismail.onrender.com
+Hoops helps basketball players in New York City find a live court. Every court card shows the park traffic right now, based on anonymous check-ins from players in the last 30 minutes. Quiet, warming up, busy, or packed. A check-in is only a court and a time. No player is ever tracked, and no location is stored.
 
-Find a run before you leave the house. Hoops! shows anonymous park
-traffic for NYC outdoor courts, so players can pick where to play
-instead of showing up to an empty court or a packed one.
+The court data is real: 558 NYC basketball courts from NYC Open Data, with cross streets on every card.
 
-Privacy-first by design: the phone sends only the court ID. No GPS, no
-identity, nothing stored that can single out a person. Traffic shows as
-fuzzy levels (Slow, Moderate, High), never headcounts.
+## How to run it
 
-## Run it
+1. Run `npm install`
+2. Copy `config/.env.example` to `config/.env` and paste your MongoDB connection string in as DB_STRING
+3. Run `npm start`
+4. Open http://localhost:3000
 
-1. `npm install`
-2. `npm start`
-3. Open http://localhost:3000
+## What is inside
 
-No database needed for the draft. Traffic runs on an in-memory demo
-store with the same 30-minute decay and fuzzy levels as the real
-backend. The Mongo backend in `hoops-mongo` replaces
-`routes/traffic.js` when it is ready; the frontend does not change.
+The app uses the MVC structure. Models hold the data, controllers hold the logic, routes are just addresses that point at a controller, and the frontend lives in public.
 
-## Project structure
+- `server.js` - starts the app, connects the database, sets up sessions and passport, mounts the routes
+- `config/database.js` - the one file that talks to MongoDB
+- `config/passport.js` - the login rule: find the user by email, check the password
+- `models/User.js` - a user has a user name, an email, and a password that is scrambled with bcrypt before it is saved
+- `models/Park.js` - reads the city courts file and hands out the park list
+- `controllers/` - one small worker per job: health, parks, traffic, auth
+- `routes/` - the addresses: /api/parks, /api/traffic, /api/ping, /api/auth
+- `middleware/auth.js` - two guards. Only a logged-in player can post a ping
+- `public/` - the page, the stylesheet, and the browser JavaScript
 
-```
-server.js          Express scaffold, serves public/, wires routes
-routes/
-  auth.js          Auth stubs (501s until accounts land)
-  parks.js         Park directory from courts.json
-  traffic.js       Demo traffic + /api/ping (in-memory)
-courts.json        558 real NYC outdoor courts from NYC Open Data (id, name, borough, cross streets, coords)
-public/
-  login.html       Player name, play style, level picker
-  index.html       Home: search, park cards, traffic badges, Go Now
-  courts.html      Full directory + "I am at this court" ping
-  profile.html     Saved profile from localStorage
-  settings.html     Location toggle, clear data
-  css/style.css    Basketball theme, mobile-first
-  js/              Vanilla JS, one file per page + common.js
-```
+## The API
 
-## Frontend-only for now
+- GET /api/health - proves the server is up
+- GET /api/parks - all 558 courts
+- GET /api/traffic - the traffic level for every court, from pings in the last 30 minutes
+- POST /api/ping - check in at a court. Body is just { courtId }. Login required
+- POST /api/auth/signup - make an account
+- POST /api/auth/login - log in
+- POST /api/auth/logout - log out
+- GET /api/auth/me - who is logged in right now
 
-- Login keeps the profile in `localStorage`. No accounts, no sessions.
-- Traffic badges are demo data until the backend plugs in.
-- Distances come from the browser geolocation API when allowed.
+## Stack
 
-## When auth lands
-
-These are the packages to reach for, all standard Express auth pieces:
-
-- `express-session` - session storage for logged-in players
-- `passport` + `passport-local` - username and password login
-- `bcryptjs` - password hashing
-
-Location needs no package: the browser `navigator.geolocation`
-API already does it. Data layer stays the `mongodb` driver, same as
-the existing backend.
+Node.js, Express, MongoDB, Mongoose, Passport, bcryptjs, plain HTML, CSS, and JavaScript.
