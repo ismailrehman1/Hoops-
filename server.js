@@ -32,7 +32,13 @@ app.use(express.static("public"))
 // If not, they fall back to memory so the app still runs.
 let sessionStore
 if (process.env.DB_STRING) {
-  sessionStore = MongoStore.create({ mongoUrl: process.env.DB_STRING })
+  try {
+    sessionStore = MongoStore.create({ mongoUrl: process.env.DB_STRING })
+  } catch (err) {
+    // A bad connection string should not kill the whole server.
+    // Sessions fall back to memory, and login will not work until it is fixed.
+    console.log("Session store did not start. Check the DB_STRING in config/.env")
+  }
 }
 app.use(
   session({
