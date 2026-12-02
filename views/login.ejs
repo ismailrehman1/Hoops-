@@ -1,0 +1,32 @@
+<%#
+  PSEUDOCODE: what this page does, in plain words.
+
+  The login page. One form: email and password.
+
+  How the form works: a form with method="POST" sends its inputs to
+  the address in action="/login" when the button is clicked. Each
+  input's name becomes a key on the server: req.body.email and
+  req.body.password. That is why the names here must match what the
+  controller and passport expect.
+
+  The server (controllers/auth.js, postLoginForm) answers with a
+  redirect: success goes to the courts page, failure comes back here
+  so the player can try again.
+%>
+<%- include("partials/header") %>
+
+    <section class="box">
+      <form action="/login" method="POST">
+        <h2>Log in</h2>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" required>
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+      <p>No account yet? <a href="/signup">Sign up</a></p>
+    </section>
+
+<%- include("partials/footer") %>

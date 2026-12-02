@@ -1,3 +1,30 @@
+/*
+  PSEUDOCODE: what this file does, in plain words.
+
+  server.js is the front door of the whole app. It does no real work
+  itself. It sets everything up, in this order:
+
+  1. Read the .env file in the config folder (PORT, DB_STRING).
+     The .env file holds secrets and settings, so it is never pushed
+     to GitHub. config/.env.example shows the shape without secrets.
+  2. Connect to MongoDB, where the user accounts live.
+  3. Load the passport login rules (config/passport.js).
+  4. Build the Express app. Express is the library that listens for
+     web requests and hands each one to the right route.
+  5. Teach the app to read form posts and JSON posts.
+  6. Teach the app EJS, the template language, so controllers can
+     render pages from the views folder instead of only sending JSON.
+  7. Serve the plain files in public (the stylesheet and the page
+     JavaScript) as they are.
+  8. Set up sessions: how the server remembers a logged-in browser.
+     Sessions live in MongoDB when DB_STRING exists, and fall back
+     to memory when it does not, so the app still runs.
+  9. Turn on passport, so every request gets checked for a login.
+  10. Plug in the route files. Each route file is a small map from
+      addresses to controllers.
+  11. Start listening on the port.
+*/
+
 const express = require("express")
 const session = require("express-session")
 const MongoStore = require("connect-mongo")
@@ -15,16 +42,19 @@ require("./config/passport")(passport)
 
 const mainRoutes = require("./routes/main")
 const parkRoutes = require("./routes/parks")
-const trafficRoutes = require("./routes/traffic")
+const reportRoutes = require("./routes/reports")
 const authRoutes = require("./routes/auth")
 
 const app = express()
+
+// EJS: controllers render pages from templates in the views folder.
+app.set("view engine", "ejs")
 
 // Read form posts and JSON posts
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 
-// Serve the frontend files (HTML, CSS, JS) from the public folder
+// Serve the plain files (CSS, browser JS) from the public folder
 app.use(express.static("public"))
 
 // Sessions: how the server remembers a logged-in browser.
@@ -56,7 +86,7 @@ app.use(passport.session())
 // Routes
 app.use("/", mainRoutes)
 app.use("/", parkRoutes)
-app.use("/", trafficRoutes)
+app.use("/", reportRoutes)
 app.use("/", authRoutes)
 
 const PORT = process.env.PORT || 3000

@@ -1,0 +1,238 @@
+/* Hoops stylesheet. One file holds every style for every page.
+   Sections below follow the page top to bottom: base, header, layout,
+   forms, courts grid, activity levels, account list, and the modal. */
+
+/* Base: sizing rule for everything, and the page defaults.
+   White background, dark text, plain sans-serif font. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: #222;
+  background: #fff;
+}
+
+/* Header: the dark bar on every page, with the orange wordmark
+   and the nav links on the right side of the bar. */
+header {
+  background: #222;
+  color: #fff;
+  padding: 16px 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+  color: #e8632b;
+}
+
+header p {
+  margin: 4px 0 0 0;
+}
+
+nav {
+  margin-top: 10px;
+}
+
+nav a {
+  color: #fff;
+  margin-right: 16px;
+  font-size: 14px;
+}
+
+/* The log out control is a form so it can POST. It sits inline
+   in the nav, styled to look like the links next to it. */
+.logout-form {
+  display: inline;
+  width: auto;
+}
+
+.logout-form button {
+  padding: 4px 10px;
+}
+
+/* Layout: the centered column every page's content sits in,
+   and the bordered box used by the login, signup, and account pages. */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px 40px 20px;
+}
+
+.box {
+  border: 1px solid #ccc;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.box h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+/* Forms: labels stack above their inputs. Inputs are full width
+   inside their form, forms themselves stay narrow. */
+form {
+  width: 280px;
+}
+
+form h2 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  border: 1px solid #999;
+  font-size: 14px;
+}
+
+/* Buttons: the one orange button style used everywhere,
+   a shade darker when the mouse is over it. */
+button {
+  background: #e8632b;
+  color: #fff;
+  border: 0;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #c94f1f;
+}
+
+/* Messages: red text reserved for problems and confirmations
+   written by the page JavaScript. The min-height keeps the page
+   from jumping when a message appears. */
+.message {
+  color: #c0392b;
+  min-height: 18px;
+  margin: 8px 0 0 0;
+}
+
+/* Courts page: the search box, the legend line under it,
+   and the wrapping grid of court cards. */
+#search {
+  margin-bottom: 8px;
+}
+
+.legend {
+  font-size: 14px;
+  color: #444;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* One court card: thin border, no shadow, fixed width so the
+   grid rows line up. */
+.card {
+  border: 1px solid #ccc;
+  padding: 12px;
+  width: 320px;
+}
+
+.card h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+}
+
+.card p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.card button {
+  margin-top: 8px;
+}
+
+/* Activity levels: the four states a court's level text can be in.
+   Bold everywhere so the level is the first thing the eye lands on;
+   the color carries the meaning. */
+.level-quiet {
+  color: #666;
+  font-weight: bold;
+}
+
+.level-few {
+  color: #b58900;
+  font-weight: bold;
+}
+
+.level-packed {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.level-none {
+  color: #999;
+  font-weight: bold;
+}
+
+/* Account page: the check-in history list. */
+.activity-list {
+  margin: 8px 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.activity-list li {
+  margin-bottom: 6px;
+}
+
+/* Modal: the check-in question. The outer div covers the whole
+   screen with a plain white background so the question is the only
+   thing on it; the inner box holds the question and its buttons.
+   The hidden attribute hides the whole thing until a Check in
+   button is clicked. */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 40px 20px;
+}
+
+.modal-box {
+  max-width: 420px;
+  margin: 0 auto;
+  border: 1px solid #ccc;
+  padding: 20px;
+}
+
+.modal-box h2 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+}
+
+.modal-box button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* Cancel is the one button that is not an answer, so it gets the
+   dark header color instead of orange. */
+#modal-cancel {
+  background: #222;
+}

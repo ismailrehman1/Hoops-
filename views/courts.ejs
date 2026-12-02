@@ -1,0 +1,66 @@
+<%#
+  PSEUDOCODE: what this page does, in plain words.
+
+  The courts page, the home page of the app. The server builds it:
+  controllers/home.js hands this template an array called courts,
+  one object per court, already carrying that court's current level.
+
+  The loop below stamps out one card per court. 558 courts in, 558
+  cards out, all before the page leaves the server. That is the big
+  difference from the old version, where the browser had to fetch the
+  courts and build the cards itself.
+
+  Two things on each card are there for the browser JavaScript
+  (public/main.js):
+  - data-search holds the court's name, borough, and cross streets in
+    lowercase, so the search box can hide cards that do not match.
+  - The Check in button carries data-court-id and data-court-name,
+    so main.js knows which court the modal is about.
+
+  The modal at the bottom is the check-in question. It starts hidden.
+  Clicking a Check in button shows it. Its three level buttons each
+  carry one allowed answer in data-level. main.js sends the pick to
+  POST /api/report and updates the card in place.
+
+  The level span has data-level-for with the courtId, so main.js can
+  find the exact span to update after a report goes through.
+%>
+<%- include("partials/header") %>
+
+    <section>
+      <input type="text" id="search" placeholder="Search by court name, borough, or cross streets">
+      <p class="legend">
+        Activity levels come from players at the court in the last 30 minutes:
+        Quiet, A few people playing, or Packed. "No reports yet" means nobody
+        has checked in lately.
+      </p>
+      <p class="message" id="page-message"></p>
+
+      <div class="grid" id="courts">
+        <% courts.forEach((court) => { %>
+          <div class="card" data-search="<%= court.searchText %>">
+            <h3><%= court.name %></h3>
+            <p><%= court.neighborhood %></p>
+            <p><%= court.location %></p>
+            <p>Activity: <span class="<%= court.levelClass %>" data-level-for="<%= court.courtId %>"><%= court.level %></span></p>
+            <button type="button" class="checkin-button" data-court-id="<%= court.courtId %>" data-court-name="<%= court.name %>">Check in</button>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <div id="report-modal" class="modal" hidden>
+      <div class="modal-box">
+        <h2>What is the activity level currently?</h2>
+        <p id="modal-court-name"></p>
+        <button type="button" class="level-option" data-level="Quiet">Quiet</button>
+        <button type="button" class="level-option" data-level="A few people playing">A few people playing</button>
+        <button type="button" class="level-option" data-level="Packed">Packed</button>
+        <button type="button" id="modal-cancel">Cancel</button>
+        <p class="message" id="modal-message"></p>
+      </div>
+    </div>
+
+    <script src="/main.js"></script>
+
+<%- include("partials/footer") %>

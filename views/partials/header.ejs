@@ -1,0 +1,54 @@
+<%#
+  PSEUDOCODE: what this file does, in plain words.
+
+  This is a PARTIAL: a piece of page that every page shares, so it is
+  written once and included everywhere. This one is the top of the
+  page: the HTML head, the dark header bar, and the nav links.
+
+  EJS tags to know (a tag is a less-than sign, a percent sign, and
+  some code, closed by a percent sign and a greater-than sign; the
+  tags themselves are not written inside this comment, because the
+  EJS reader would try to run them):
+  - A comment tag has a # after the percent sign. It never reaches
+    the browser. This whole block is one.
+  - A scriptlet tag is just the percent sign. It runs JavaScript on
+    the server and prints nothing itself.
+  - An output tag has an = after the percent sign. It prints a value
+    into the page, with special characters escaped so user data
+    cannot break the page or inject markup.
+  - A raw output tag has a - after the percent sign. It prints a
+    value unescaped. Pages use it to include partials like this one.
+
+  The nav changes with login state. Every controller hands the view a
+  "user": the logged-in player, or null. If there is a user, the nav
+  shows the account link and a log out button. If not, it shows the
+  log in and sign up links.
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoops! Find a live court in NYC</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Hoops!</h1>
+    <p>Find a live basketball court in New York City.</p>
+    <nav>
+      <a href="/">Courts</a>
+      <% if (user) { %>
+        <a href="/account">My account (<%= user.userName %>)</a>
+        <form class="logout-form" action="/logout" method="POST">
+          <button type="submit">Log out</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a href="/signup">Sign up</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <div class="wrap">

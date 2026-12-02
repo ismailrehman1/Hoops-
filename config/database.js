@@ -1,3 +1,14 @@
+/*
+  PSEUDOCODE: what this file does, in plain words.
+
+  This file opens the connection to MongoDB, the database where the
+  user accounts live. server.js calls connectDB() once at startup.
+  If the connection fails, the error is printed and the server keeps
+  running: courts and levels still work, login does not, until the
+  database is back. The address of the database comes from DB_STRING
+  in config/.env, never from code, because it holds a password.
+*/
+
 const mongoose = require("mongoose")
 
 // This is the only file that talks to MongoDB.
