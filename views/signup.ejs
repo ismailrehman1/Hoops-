@@ -1,16 +1,8 @@
 <%#
-  PSEUDOCODE: what this page does, in plain words.
-
-  The sign up page. One form: user name, email, and password.
-
-  Same form rules as the login page: method="POST" sends the inputs
-  to action="/signup", and each input's name becomes a key in
-  req.body on the server (userName, email, password).
-
-  The server (controllers/auth.js, postSignupForm) checks the user
-  name and email are not already taken, creates the account, logs
-  the new player in, and redirects to the courts page. Any problem
-  redirects back here to try again.
+  The sign up page. One form: user name, email, and password,
+  posted to /signup. The server checks the name and email are not
+  already taken, creates the account, logs the new player in, and
+  sends them to the courts page. Any problem sends them back here.
 %>
 <%- include("partials/header") %>
 

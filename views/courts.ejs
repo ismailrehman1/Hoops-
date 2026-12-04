@@ -1,29 +1,19 @@
 <%#
-  PSEUDOCODE: what this page does, in plain words.
-
   The courts page, the home page of the app. The server builds it:
-  controllers/home.js hands this template an array called courts,
-  one object per court, already carrying that court's current level.
+  the controller hands this template one object per court, already
+  carrying that court's current level and the players there now,
+  and the loop below stamps out one card per court.
 
-  The loop below stamps out one card per court. 558 courts in, 558
-  cards out, all before the page leaves the server. That is the big
-  difference from the old version, where the browser had to fetch the
-  courts and build the cards itself.
+  A few things on each card are there for the browser JavaScript
+  (public/main.js). The card's data-search text lets the search box
+  hide cards that do not match. The Check in button carries the
+  court's id and name so the modal knows which court it is about.
+  The level span and the players line carry the court's id too, so
+  main.js can find them and update them after a check-in.
 
-  Two things on each card are there for the browser JavaScript
-  (public/main.js):
-  - data-search holds the court's name, borough, and cross streets in
-    lowercase, so the search box can hide cards that do not match.
-  - The Check in button carries data-court-id and data-court-name,
-    so main.js knows which court the modal is about.
-
-  The modal at the bottom is the check-in question. It starts hidden.
-  Clicking a Check in button shows it. Its three level buttons each
-  carry one allowed answer in data-level. main.js sends the pick to
-  POST /api/report and updates the card in place.
-
-  The level span has data-level-for with the courtId, so main.js can
-  find the exact span to update after a report goes through.
+  The two map links need no JavaScript at all. They are plain links
+  to Google Maps, built by the controller from the court's latitude
+  and longitude.
 %>
 <%- include("partials/header") %>
 
@@ -43,7 +33,13 @@
             <p><%= court.neighborhood %></p>
             <p><%= court.location %></p>
             <p>Activity: <span class="<%= court.levelClass %>" data-level-for="<%= court.courtId %>"><%= court.level %></span></p>
+            <p class="players" data-players-for="<%= court.courtId %>"><% if (court.players.length > 0) { %>Playing now: <%= court.players.join(", ") %><% } else { %>Nobody here right now<% } %></p>
             <button type="button" class="checkin-button" data-court-id="<%= court.courtId %>" data-court-name="<%= court.name %>">Check in</button>
+            <div class="card-links">
+              <a class="map-button" href="<%= court.directionsUrl %>" target="_blank">Get directions</a>
+              <a class="map-button" href="<%= court.streetViewUrl %>" target="_blank">Look around</a>
+            </div>
+            <p class="fine-print">Not live footage, just for park view.</p>
           </div>
         <% }) %>
       </div>

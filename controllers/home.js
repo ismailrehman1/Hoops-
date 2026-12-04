@@ -1,31 +1,11 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  This controller handles the home page and the health check.
-
-  getHealth: a tiny JSON answer that proves the server is up.
-  Render and other tools ping it; players never see it.
-
-  getCourtsPage: builds the courts page (GET /). This is the biggest
-  change from the old version. The old app sent one blank HTML file
-  and let the browser fetch the courts as JSON and build the cards.
-  Now the SERVER builds the page. That is server-side rendering:
-  1. Take all 558 courts from the Park model.
-  2. For each court, ask the Report model for its current level and
-     pick a CSS class (a color) for that level.
-  3. Hand the finished list to the courts.ejs template. EJS is the
-     template language: it takes the data and stamps out real HTML.
-  4. The browser receives a complete page, cards and all.
-
-  The logged-in player (req.user) also goes to the template, so the
-  header can show "My account" instead of "Log in" when signed in.
-*/
+// The home page is the courts page, and this controller builds it.
+// The server does the work here, not the browser: every court gets
+// its current level and its list of players before the page is sent.
 
 const Park = require("../models/Park")
-const Report = require("../models/Report")
+const CheckIn = require("../models/CheckIn")
 
-// levelClass: turn a level into the CSS class that colors it.
-// The words live here and in the stylesheet, nowhere else.
+// Turn a level into the CSS class that colors it on the card.
 function levelClass(level) {
   if (level === "Packed") {
     return "level-packed"
@@ -44,10 +24,32 @@ exports.getHealth = (req, res) => {
   res.json({ ok: true })
 }
 
-// The courts page: every court, with its current reported level.
-exports.getCourtsPage = (req, res) => {
+// The courts page: all 558 courts, each with the level players last
+// reported for it and the names of whoever is playing there now.
+exports.getCourtsPage = async (req, res) => {
+  // One trip to the database brings back every check-in from the
+  // last 30 minutes. The list comes back newest first, and each
+  // court's level and players get worked out from it below.
+  const fresh = await CheckIn.getFreshCheckIns()
+
   const courts = Park.getAllParks().map((park) => {
-    const level = Report.getCurrentLevel(park.courtId)
+    const here = fresh.filter((checkIn) => checkIn.courtId === park.courtId)
+
+    // Newest first means the first check-in found for a court is
+    // its current level. No check-ins at all means no reports yet.
+    let level = "No reports yet"
+    if (here.length > 0) {
+      level = here[0].level
+    }
+
+    // One name per player, even if they checked in twice.
+    const players = []
+    for (const checkIn of here) {
+      if (!players.includes(checkIn.userName)) {
+        players.push(checkIn.userName)
+      }
+    }
+
     return {
       courtId: park.courtId,
       name: park.name,
@@ -55,8 +57,17 @@ exports.getCourtsPage = (req, res) => {
       location: park.location,
       level: level,
       levelClass: levelClass(level),
-      // One lowercase string per card, so the browser search box can
-      // match name, borough, or cross streets and hide the rest.
+      players: players,
+      // The two Google Maps links on the card, both built from the
+      // latitude and longitude stored in the courts file. One asks
+      // Maps for directions to the court, the other opens the
+      // street level photos near it.
+      directionsUrl:
+        "https://www.google.com/maps/dir/?api=1&destination=" + park.lat + "," + park.lng,
+      streetViewUrl:
+        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + park.lat + "," + park.lng,
+      // One lowercase string per card, so the search box in the
+      // browser can match name, borough, or cross streets.
       searchText: (park.name + " " + park.neighborhood + " " + park.location).toLowerCase(),
     }
   })

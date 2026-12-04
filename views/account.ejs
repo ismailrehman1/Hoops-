@@ -1,18 +1,7 @@
 <%#
-  PSEUDOCODE: what this page does, in plain words.
-
-  The account page. Only a logged-in player can see it: the route
-  runs ensureAuth first, and logged-out visitors get sent to /login.
-
-  controllers/account.js hands this template two things:
-  - user: the logged-in player (userName and email).
-  - reports: that player's own fresh check-in reports, newest first,
-    already shaped for printing: courtName, level, timeText.
-
-  If the list is empty, the page says so plainly instead of showing
-  a blank box. Your reports are yours: no other player can open this
-  page and see them, because the controller only ever asks the model
-  for req.user's reports.
+  The account page. Only the player themself can see it: the route
+  runs the login guard first, and the controller only ever asks for
+  this player's own check-ins.
 %>
 <%- include("partials/header") %>
 
@@ -24,12 +13,12 @@
 
     <section class="box">
       <h2>My recent check-ins</h2>
-      <% if (reports.length === 0) { %>
-        <p>You have not checked in at any court in the last 30 minutes.</p>
+      <% if (checkIns.length === 0) { %>
+        <p>You have not checked in at any court yet.</p>
       <% } else { %>
         <ul class="activity-list">
-          <% reports.forEach((report) => { %>
-            <li><strong><%= report.courtName %></strong>: you reported "<%= report.level %>" at <%= report.timeText %></li>
+          <% checkIns.forEach((checkIn) => { %>
+            <li><strong><%= checkIn.courtName %></strong>: you reported "<%= checkIn.level %>" at <%= checkIn.timeText %></li>
           <% }) %>
         </ul>
       <% } %>

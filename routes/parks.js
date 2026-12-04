@@ -1,9 +1,5 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  One route: GET /api/parks answers with every court as JSON,
-  each court carrying its current reported level.
-*/
+// One route: GET /api/parks, every court as JSON with its current
+// level and the players there now.
 
 const express = require("express")
 const router = express.Router()

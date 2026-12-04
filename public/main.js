@@ -1,29 +1,7 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  This is the only JavaScript that runs in the browser, and it only
-  runs on the courts page. The server already built the cards, so
-  this file has just three jobs:
-
-  1. SEARCH: when the player types in the search box, hide every card
-     whose data-search text does not contain what they typed, and
-     show the ones that do. No server call: the data is already here.
-
-  2. OPEN THE MODAL: clicking a card's Check in button remembers
-     which court it was (its data-court-id), writes the court's name
-     into the modal, and unhides the modal. Cancel hides it again.
-
-  3. SEND THE REPORT: clicking one of the three level buttons sends
-     { courtId, level } as JSON to POST /api/report.
-     - 401 back: the player is logged out. Show the message in the
-       modal instead of closing it. (Checking in needs an account,
-       so anonymous reports cannot be told apart or trusted.)
-     - Any other failure: show a try-again message.
-     - Success: write the new level onto that court's card right
-       away, close the modal, and thank the player on the page.
-       Everyone else sees the new level on their next page load,
-       because the server reads the same report store.
-*/
+// This is the only JavaScript that runs in the browser, and it only
+// runs on the courts page. The server already built the cards, so
+// this file has three small jobs: the search box, the check-in
+// window, and sending the check-in when a level gets picked.
 
 // Grab the pieces of the page this file talks to.
 const searchEl = document.getElementById("search")
@@ -32,11 +10,11 @@ const modal = document.getElementById("report-modal")
 const modalCourtNameEl = document.getElementById("modal-court-name")
 const modalMessageEl = document.getElementById("modal-message")
 
-// Which court the open modal is about. Set by the Check in buttons.
+// Which court the open window is about. Set by the Check in buttons.
 let selectedCourtId = null
 
-// levelClass: the same words-to-color rule the server uses, so a
-// level updated in place gets the same color as a fresh page load.
+// The same words-to-color rule the server uses, so a level updated
+// in place gets the same color as a fresh page load.
 function levelClass(level) {
   if (level === "Packed") {
     return "level-packed"
@@ -47,7 +25,9 @@ function levelClass(level) {
   return "level-quiet"
 }
 
-// Job 1: search. Runs on every keystroke in the search box.
+// Job one, search. Runs on every keystroke: hide the cards whose
+// search text does not contain what was typed, show the rest.
+// No server call, the text is already on the cards.
 searchEl.addEventListener("input", () => {
   const term = searchEl.value.toLowerCase()
   document.querySelectorAll(".card").forEach((card) => {
@@ -59,7 +39,7 @@ searchEl.addEventListener("input", () => {
   })
 })
 
-// Job 2: open the modal when any Check in button is clicked.
+// Job two, open the window when a Check in button is clicked.
 document.querySelectorAll(".checkin-button").forEach((button) => {
   button.addEventListener("click", () => {
     selectedCourtId = button.dataset.courtId
@@ -69,12 +49,15 @@ document.querySelectorAll(".checkin-button").forEach((button) => {
   })
 })
 
-// Cancel just closes the modal. Nothing is sent.
+// Cancel just closes the window. Nothing is sent.
 document.getElementById("modal-cancel").addEventListener("click", () => {
   modal.hidden = true
 })
 
-// Job 3: a level button sends the report, then updates the card.
+// Job three, send the check-in. Clicking a level button posts the
+// court id and the level to the server as JSON, then updates the
+// card in place: the new level, its color, and the list of players
+// at the court, which the server sends back in its answer.
 document.querySelectorAll(".level-option").forEach((button) => {
   button.addEventListener("click", async () => {
     const level = button.dataset.level
@@ -85,23 +68,38 @@ document.querySelectorAll(".level-option").forEach((button) => {
       body: JSON.stringify({ courtId: selectedCourtId, level: level }),
     })
 
+    // A 401 means the player is logged out. Say so in the window
+    // instead of closing it: checking in needs an account.
     if (res.status === 401) {
       modalMessageEl.textContent = "Log in or sign up first to check in at a court."
       return
     }
     if (!res.ok) {
-      modalMessageEl.textContent = "That report did not go through. Try again."
+      modalMessageEl.textContent = "That check-in did not go through. Try again."
       return
     }
 
-    // Find this court's level span on its card and rewrite it.
+    const data = await res.json()
+
+    // Rewrite this court's level on its card.
     const levelEl = document.querySelector('[data-level-for="' + selectedCourtId + '"]')
     if (levelEl) {
       levelEl.textContent = level
       levelEl.className = levelClass(level)
     }
 
+    // Rewrite the players line on the same card with the names the
+    // server sent back.
+    const playersEl = document.querySelector('[data-players-for="' + selectedCourtId + '"]')
+    if (playersEl && data.players) {
+      if (data.players.length > 0) {
+        playersEl.textContent = "Playing now: " + data.players.join(", ")
+      } else {
+        playersEl.textContent = "Nobody here right now"
+      }
+    }
+
     modal.hidden = true
-    pageMessageEl.textContent = "Thanks. Your report is live for the next 30 minutes."
+    pageMessageEl.textContent = "Thanks. Your check-in is live for the next 30 minutes."
   })
 })

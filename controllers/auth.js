@@ -1,28 +1,15 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  This controller handles everything about accounts: the login and
-  sign up PAGES, the form posts those pages send, and the older JSON
-  API versions of the same jobs.
-
-  Pages vs API, the difference:
-  - A page request comes from a browser form. On success we REDIRECT
-    (send the browser to a new address). On failure we redirect back
-    to the form so the player can try again.
-  - An API request comes from JavaScript. We answer with JSON and a
-    status code instead: 200 for fine, 400 for a bad try, 401 for
-    "not logged in".
-
-  Nobody in this file checks a password by hand. Passport does it.
-  Passport is the login library: given an email and password, it finds
-  the user and compares the password against the scrambled (hashed)
-  one in the database. See config/passport.js for those rules.
-
-  A session is how the server remembers a logged-in browser between
-  requests. After login, only the user's id goes into the session,
-  and the browser holds a cookie with the session id. On every later
-  request, passport turns that id back into the full user: req.user.
-*/
+// Everything about accounts lives in this controller: the login
+// and sign up pages, the form posts those pages send, and the older
+// JSON API versions of the same jobs.
+//
+// The difference between the two kinds: a page request comes from a
+// browser form, so the answer is a redirect (to the courts page on
+// success, back to the form on failure). An API request comes from
+// JavaScript, so the answer is JSON with a status code.
+//
+// Nobody here checks a password by hand. Passport does it, given an
+// email and a password, by comparing against the scrambled password
+// in the database. See config/passport.js for those rules.
 
 const passport = require("passport")
 const User = require("../models/User")

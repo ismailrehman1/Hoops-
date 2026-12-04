@@ -1,14 +1,8 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  These are the JSON API versions of the account routes, kept from
-  the first version of the app. The pages have their own routes in
-  routes/main.js; these answer JavaScript callers with JSON instead
-  of sending the browser to a new page.
-
-  ensureGuest stands in front of sign up and login: a player who is
-  already logged in does not need them again.
-*/
+// The JSON API versions of the account routes, kept from the first
+// version of the app. The pages have their own routes in
+// routes/main.js; these answer JavaScript callers with JSON.
+// ensureGuest stands in front of sign up and login, because a
+// player who is already logged in does not need them again.
 
 const express = require("express")
 const router = express.Router()

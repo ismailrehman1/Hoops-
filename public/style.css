@@ -1,9 +1,6 @@
-/* Hoops stylesheet. One file holds every style for every page.
-   Sections below follow the page top to bottom: base, header, layout,
-   forms, courts grid, activity levels, account list, and the modal. */
+/* Hoops stylesheet. One file for every page: base, header, layout,
+   forms, the courts grid, the level colors, the lists, the modal. */
 
-/* Base: sizing rule for everything, and the page defaults.
-   White background, dark text, plain sans-serif font. */
 * {
   box-sizing: border-box;
 }
@@ -13,10 +10,10 @@ body {
   margin: 0;
   color: #222;
   background: #fff;
+  line-height: 1.45;
 }
 
-/* Header: the dark bar on every page, with the orange wordmark
-   and the nav links on the right side of the bar. */
+/* The dark bar at the top of every page. */
 header {
   background: #222;
   color: #fff;
@@ -43,8 +40,8 @@ nav a {
   font-size: 14px;
 }
 
-/* The log out control is a form so it can POST. It sits inline
-   in the nav, styled to look like the links next to it. */
+/* The log out control is a form so it can POST. It sits inline in
+   the nav, styled to look like the links next to it. */
 .logout-form {
   display: inline;
   width: auto;
@@ -54,8 +51,8 @@ nav a {
   padding: 4px 10px;
 }
 
-/* Layout: the centered column every page's content sits in,
-   and the bordered box used by the login, signup, and account pages. */
+/* The centered column the content sits in, and the bordered box
+   the login, signup, account, and leaderboard pages are built from. */
 .wrap {
   max-width: 1100px;
   margin: 0 auto;
@@ -64,17 +61,17 @@ nav a {
 
 .box {
   border: 1px solid #ccc;
-  padding: 16px;
+  border-radius: 6px;
+  padding: 16px 20px;
   margin-bottom: 20px;
 }
 
 .box h2 {
-  margin: 0 0 8px 0;
+  margin: 0 0 10px 0;
   font-size: 18px;
 }
 
-/* Forms: labels stack above their inputs. Inputs are full width
-   inside their form, forms themselves stay narrow. */
+/* Forms: labels stack above their inputs, forms stay narrow. */
 form {
   width: 280px;
 }
@@ -96,15 +93,16 @@ input {
   padding: 8px;
   margin-top: 4px;
   border: 1px solid #999;
+  border-radius: 4px;
   font-size: 14px;
 }
 
-/* Buttons: the one orange button style used everywhere,
-   a shade darker when the mouse is over it. */
+/* The one orange button style, a shade darker on hover. */
 button {
   background: #e8632b;
   color: #fff;
   border: 0;
+  border-radius: 4px;
   padding: 8px 14px;
   font-size: 14px;
   cursor: pointer;
@@ -114,59 +112,93 @@ button:hover {
   background: #c94f1f;
 }
 
-/* Messages: red text reserved for problems and confirmations
-   written by the page JavaScript. The min-height keeps the page
-   from jumping when a message appears. */
+/* Red text for problems and confirmations. The min-height keeps
+   the page from jumping when a message appears. */
 .message {
   color: #c0392b;
   min-height: 18px;
   margin: 8px 0 0 0;
 }
 
-/* Courts page: the search box, the legend line under it,
-   and the wrapping grid of court cards. */
+/* Courts page: search box, the legend under it, the card grid. */
 #search {
-  margin-bottom: 8px;
+  max-width: 480px;
+  padding: 10px;
+  font-size: 15px;
 }
 
 .legend {
   font-size: 14px;
   color: #444;
+  max-width: 640px;
 }
 
+/* A real grid, so the cards line up in even rows and columns
+   instead of wrapping at whatever width each card happens to be. */
 .grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
   margin-top: 12px;
 }
 
-/* One court card: thin border, no shadow, fixed width so the
-   grid rows line up. */
 .card {
   border: 1px solid #ccc;
-  padding: 12px;
-  width: 320px;
+  border-radius: 6px;
+  padding: 16px;
 }
 
 .card h3 {
-  margin: 0 0 4px 0;
+  margin: 0 0 6px 0;
   font-size: 16px;
 }
 
 .card p {
-  margin: 2px 0;
+  margin: 3px 0;
   font-size: 14px;
   color: #444;
 }
 
 .card button {
+  margin-top: 10px;
+}
+
+/* Who is playing at the court right now. */
+.players {
+  font-size: 14px;
+}
+
+/* The two Google Maps links on a card, styled as dark buttons so
+   they read as actions but stay distinct from Check in. */
+.card-links {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-button {
+  background: #222;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.map-button:hover {
+  background: #444;
+}
+
+/* The small honest note under the Look around link. */
+.fine-print {
+  font-size: 12px;
+  color: #777;
   margin-top: 8px;
 }
 
-/* Activity levels: the four states a court's level text can be in.
-   Bold everywhere so the level is the first thing the eye lands on;
-   the color carries the meaning. */
+/* Level colors. Bold everywhere so the level is the first thing
+   the eye lands on; the color carries the meaning. */
 .level-quiet {
   color: #666;
   font-weight: bold;
@@ -187,36 +219,37 @@ button:hover {
   font-weight: bold;
 }
 
-/* Account page: the check-in history list. */
+/* The plain numbered and bulleted lists: the leaderboard boards
+   and the account page history. */
+.board-list,
 .activity-list {
   margin: 8px 0;
-  padding-left: 20px;
+  padding-left: 22px;
   font-size: 14px;
 }
 
+.board-list li,
 .activity-list li {
   margin-bottom: 6px;
 }
 
-/* Modal: the check-in question. The outer div covers the whole
-   screen with a plain white background so the question is the only
-   thing on it; the inner box holds the question and its buttons.
-   The hidden attribute hides the whole thing until a Check in
-   button is clicked. */
+/* The check-in window. The outer div dims the whole screen; the
+   white box in the middle holds the question and its buttons. */
 .modal {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: #fff;
+  background: rgba(0, 0, 0, 0.55);
   padding: 40px 20px;
 }
 
 .modal-box {
+  background: #fff;
   max-width: 420px;
   margin: 0 auto;
-  border: 1px solid #ccc;
+  border-radius: 6px;
   padding: 20px;
 }
 
@@ -232,7 +265,7 @@ button:hover {
 }
 
 /* Cancel is the one button that is not an answer, so it gets the
-   dark header color instead of orange. */
+   dark color instead of orange. */
 #modal-cancel {
   background: #222;
 }

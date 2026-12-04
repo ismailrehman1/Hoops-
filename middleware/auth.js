@@ -1,20 +1,12 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  Middleware is code that runs in the middle, between the request
-  arriving and the controller doing its work. These two are guards
-  that routes can reuse: the route names the guard, the guard runs
-  first, and only if the guard calls next() does the controller run.
-
-  ensureAuth: only a logged-in player gets through.
-  - An API request (the address starts with /api) gets a 401 JSON
-    error. 401 means "not authorized, log in first."
-  - A page request gets redirected to the login page, because a
-    person in a browser needs somewhere to go, not an error code.
-
-  ensureGuest: the reverse. A logged-in player does not need the
-  sign up or login API again, so they get a 400.
-*/
+// The guards. Middleware runs between the request arriving and
+// the controller doing its work: the route names a guard, the
+// guard runs first, and the controller only runs if the guard
+// calls next().
+//
+// ensureAuth lets only a logged-in player through. An API request
+// gets a 401, a page request gets sent to the login page instead,
+// because a person in a browser needs somewhere to go.
+// ensureGuest is the reverse, for the sign up and login API.
 
 exports.ensureAuth = (req, res, next) => {
   if (req.isAuthenticated()) {

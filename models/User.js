@@ -1,21 +1,13 @@
-/*
-  PSEUDOCODE: what this file does, in plain words.
-
-  This is the User model: the shape of one account, and the rules
-  that protect its password. A model is the part of the app that owns
-  one kind of data. Users live in MongoDB (unlike reports, which live
-  in memory, because accounts have to survive a restart).
-
-  The shape: userName, email, password. userName and email are
-  unique, so the database itself refuses a second account with the
-  same one.
-
-  The password rule: before a user is saved, the plain password is
-  scrambled with bcrypt. Scrambling (hashing) is one-way: the app can
-  check a typed password against the scrambled one, but nobody can
-  turn the scrambled one back into the real password. The plain
-  password is never stored anywhere.
-*/
+// The User model: the shape of one account, and the rule that
+// protects its password. An account is a userName, an email, and a
+// password, and the first two are unique, so the database itself
+// refuses a second account with the same one.
+//
+// Before a user is saved, the plain password is scrambled with
+// bcrypt. Scrambling (hashing) is one-way: the app can check a
+// typed password against the scrambled one, but nobody can turn
+// the scrambled one back into the real thing. The plain password
+// is never stored anywhere.
 
 const mongoose = require("mongoose")
 const bcrypt = require("bcryptjs")

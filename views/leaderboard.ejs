@@ -1,0 +1,35 @@
+<%#
+  The leaderboard page. The controller hands over two lists, week
+  and month, each one a set of players with a user name and a count.
+  Nothing else about a player is shown here, just the name they
+  play under and how many times they checked in.
+%>
+<%- include("partials/header") %>
+
+    <section class="box">
+      <h2>Most check-ins this week</h2>
+      <% if (week.length === 0) { %>
+        <p>No check-ins yet this week. Be the first.</p>
+      <% } else { %>
+        <ol class="board-list">
+          <% week.forEach((player) => { %>
+            <li><strong><%= player.userName %></strong>: <%= player.count %> <%= player.count === 1 ? "check-in" : "check-ins" %></li>
+          <% }) %>
+        </ol>
+      <% } %>
+    </section>
+
+    <section class="box">
+      <h2>Most check-ins this month</h2>
+      <% if (month.length === 0) { %>
+        <p>No check-ins yet this month. Be the first.</p>
+      <% } else { %>
+        <ol class="board-list">
+          <% month.forEach((player) => { %>
+            <li><strong><%= player.userName %></strong>: <%= player.count %> <%= player.count === 1 ? "check-in" : "check-ins" %></li>
+          <% }) %>
+        </ol>
+      <% } %>
+    </section>
+
+<%- include("partials/footer") %>
