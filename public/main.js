@@ -1,7 +1,8 @@
 // This is the only JavaScript that runs in the browser, and it only
 // runs on the courts page. The server already built the cards, so
-// this file has three small jobs: the search box, the check-in
-// window, and sending the check-in when a level gets picked.
+// this file has four small jobs: the search box, the check-in
+// window, sending the check-in when a level gets picked, and the
+// street view window.
 
 // Grab the pieces of the page this file talks to.
 const searchEl = document.getElementById("search")
@@ -9,6 +10,9 @@ const pageMessageEl = document.getElementById("page-message")
 const modal = document.getElementById("report-modal")
 const modalCourtNameEl = document.getElementById("modal-court-name")
 const modalMessageEl = document.getElementById("modal-message")
+const streetViewModal = document.getElementById("streetview-modal")
+const streetViewFrame = document.getElementById("streetview-frame")
+const streetViewNameEl = document.getElementById("streetview-court-name")
 
 // Which court the open window is about. Set by the Check in buttons.
 let selectedCourtId = null
@@ -52,6 +56,24 @@ document.querySelectorAll(".checkin-button").forEach((button) => {
 // Cancel just closes the window. Nothing is sent.
 document.getElementById("modal-cancel").addEventListener("click", () => {
   modal.hidden = true
+})
+
+// Job four, the street view window. The frame starts with no
+// address at all, so nothing loads until a Look around button is
+// clicked. The click copies that court's embed address into the
+// frame and opens the window. Closing empties the frame again,
+// so the street view stops running in the background.
+document.querySelectorAll(".streetview-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    streetViewNameEl.textContent = button.dataset.courtName
+    streetViewFrame.src = button.dataset.streetView
+    streetViewModal.hidden = false
+  })
+})
+
+document.getElementById("streetview-close").addEventListener("click", () => {
+  streetViewModal.hidden = true
+  streetViewFrame.src = ""
 })
 
 // Job three, send the check-in. Clicking a level button posts the

@@ -181,9 +181,12 @@ button:hover {
   background: #222;
   color: #fff;
   padding: 8px 14px;
+  border: 0;
   border-radius: 4px;
   font-size: 14px;
+  font-family: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .map-button:hover {
@@ -267,5 +270,22 @@ button:hover {
 /* Cancel is the one button that is not an answer, so it gets the
    dark color instead of orange. */
 #modal-cancel {
+  background: #222;
+}
+
+/* The street view window. Same shell as the check-in window, only
+   wider, because the frame inside it needs the room. */
+.streetview-box {
+  max-width: 640px;
+}
+
+#streetview-frame {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  margin-top: 10px;
+}
+
+#streetview-close {
   background: #222;
 }

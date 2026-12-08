@@ -58,14 +58,16 @@ exports.getCourtsPage = async (req, res) => {
       level: level,
       levelClass: levelClass(level),
       players: players,
-      // The two Google Maps links on the card, both built from the
-      // latitude and longitude stored in the courts file. One asks
-      // Maps for directions to the court, the other opens the
-      // street level photos near it.
+      // The two Google Maps pieces on the card, both built from the
+      // latitude and longitude stored in the courts file. The Go now
+      // link asks Maps for directions to the court. The street view
+      // address is the embed version of the street level photos, the
+      // one a page is allowed to show inside a frame, and the
+      // browser only loads it when somebody clicks Look around.
       directionsUrl:
         "https://www.google.com/maps/dir/?api=1&destination=" + park.lat + "," + park.lng,
-      streetViewUrl:
-        "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=" + park.lat + "," + park.lng,
+      streetViewEmbedUrl:
+        "https://maps.google.com/maps?q=&layer=c&cbll=" + park.lat + "," + park.lng + "&output=svembed",
       // One lowercase string per card, so the search box in the
       // browser can match name, borough, or cross streets.
       searchText: (park.name + " " + park.neighborhood + " " + park.location).toLowerCase(),
