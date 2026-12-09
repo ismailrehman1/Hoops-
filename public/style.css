@@ -31,7 +31,8 @@ header h1,
   font-family: "King Commando Rotate", "Black Ops One", Arial, sans-serif;
   font-weight: 400;
   line-height: 1.1;
-  color: #1A1433;
+  color: #111111;
+  -webkit-text-stroke: 1px rgba(242, 107, 29, 0.55);
 }
 
 header h1 {
