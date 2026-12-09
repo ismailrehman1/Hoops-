@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This is the only JavaScript that runs in the browser, and it only
   runs on the courts page. The server already built the cards, so
   this file has just three jobs:
@@ -23,6 +21,12 @@
        away, close the modal, and thank the player on the page.
        Everyone else sees the new level on their next page load,
        because the server reads the same report store.
+
+  4. STREET VIEW WINDOW: the frame starts with no address at all,
+     so nothing loads until a Look around button is clicked. The
+     click copies that court's embed address into the frame and
+     unhides the window. Close hides it and empties the frame again,
+     so the street view stops running in the background.
 */
 
 // Grab the pieces of the page this file talks to.
@@ -31,6 +35,9 @@ const pageMessageEl = document.getElementById("page-message")
 const modal = document.getElementById("report-modal")
 const modalCourtNameEl = document.getElementById("modal-court-name")
 const modalMessageEl = document.getElementById("modal-message")
+const streetViewModal = document.getElementById("streetview-modal")
+const streetViewFrame = document.getElementById("streetview-frame")
+const streetViewNameEl = document.getElementById("streetview-court-name")
 
 // Which court the open modal is about. Set by the Check in buttons.
 let selectedCourtId = null
@@ -72,6 +79,21 @@ document.querySelectorAll(".checkin-button").forEach((button) => {
 // Cancel just closes the modal. Nothing is sent.
 document.getElementById("modal-cancel").addEventListener("click", () => {
   modal.hidden = true
+})
+
+// Job 4: open the street view window when a Look around button is
+// clicked, and close it again with its Close button.
+document.querySelectorAll(".streetview-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    streetViewNameEl.textContent = button.dataset.courtName
+    streetViewFrame.src = button.dataset.streetView
+    streetViewModal.hidden = false
+  })
+})
+
+document.getElementById("streetview-close").addEventListener("click", () => {
+  streetViewModal.hidden = true
+  streetViewFrame.src = ""
 })
 
 // Job 3: a level button sends the report, then updates the card.

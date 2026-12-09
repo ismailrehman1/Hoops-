@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This is the Park model: every basketball court in the app. The
   courts come from a file the city published (NYC Open Data), so they
   are read once from data/courts.json when the server starts and kept

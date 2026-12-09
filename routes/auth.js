@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   These are the JSON API versions of the account routes, kept from
   the first version of the app. The pages have their own routes in
   routes/main.js; these answer JavaScript callers with JSON instead

@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This file holds the one report route. A route is just an address
   plus the worker (controller) that answers it.
 

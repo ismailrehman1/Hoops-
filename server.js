@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   server.js is the front door of the whole app. It does no real work
   itself. It sets everything up, in this order:
 

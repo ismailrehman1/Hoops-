@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This controller builds the account page (GET /account). The route
   runs ensureAuth first, so only a logged-in player ever reaches here.
 

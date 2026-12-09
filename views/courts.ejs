@@ -1,6 +1,4 @@
 <%#
-  PSEUDOCODE: what this page does, in plain words.
-
   The courts page, the home page of the app. The server builds it:
   controllers/home.js hands this template an array called courts,
   one object per court, already carrying that court's current level.
@@ -24,10 +22,19 @@
 
   The level span has data-level-for with the courtId, so main.js can
   find the exact span to update after a report goes through.
+
+  Under the Check in button sit two more controls. Go now is a plain
+  link to Google Maps directions for the court. Look around is a
+  button carrying the court's street view embed address in
+  data-street-view; main.js loads that address into the frame inside
+  the street view window when the button is clicked, so the page
+  never loads 558 street views nobody asked for. The fine print
+  under them says the photos are not live, because they are not.
 %>
 <%- include("partials/header") %>
 
     <section>
+      <h1 class="page-title">Find a live Basketball court in NYC</h1>
       <input type="text" id="search" placeholder="Search by court name, borough, or cross streets">
       <p class="legend">
         Activity levels come from players at the court in the last 30 minutes:
@@ -44,10 +51,24 @@
             <p><%= court.location %></p>
             <p>Activity: <span class="<%= court.levelClass %>" data-level-for="<%= court.courtId %>"><%= court.level %></span></p>
             <button type="button" class="checkin-button" data-court-id="<%= court.courtId %>" data-court-name="<%= court.name %>">Check in</button>
+            <div class="card-links">
+              <a class="map-button" href="<%= court.directionsUrl %>" target="_blank">Go now</a>
+              <button type="button" class="map-button streetview-button" data-court-name="<%= court.name %>" data-street-view="<%= court.streetViewEmbedUrl %>">Look around</button>
+            </div>
+            <p class="fine-print">Not live footage, just for park view.</p>
           </div>
         <% }) %>
       </div>
     </section>
+
+    <div id="streetview-modal" class="modal" hidden>
+      <div class="modal-box streetview-box">
+        <h2 id="streetview-court-name"></h2>
+        <iframe id="streetview-frame" title="Street view of the court"></iframe>
+        <p class="fine-print">Not live footage, just for park view.</p>
+        <button type="button" id="streetview-close">Close</button>
+      </div>
+    </div>
 
     <div id="report-modal" class="modal" hidden>
       <div class="modal-box">
