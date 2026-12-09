@@ -164,6 +164,41 @@ button:hover {
   margin-top: 8px;
 }
 
+/* The two map controls under Check in: a row holding the Go now
+   link and the Look around button, both in the dark header color
+   so they read as actions but stay distinct from the orange
+   Check in button. */
+.card-links {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-button {
+  background: #222;
+  color: #fff;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 4px;
+  font-size: 14px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.map-button:hover {
+  background: #444;
+}
+
+/* The small honest note under the map controls and inside the
+   street view window: the photos are old, not a live camera. */
+.fine-print {
+  font-size: 12px;
+  color: #777;
+  margin-top: 8px;
+}
+
 /* Activity levels: the four states a court's level text can be in.
    Bold everywhere so the level is the first thing the eye lands on;
    the color carries the meaning. */
@@ -234,5 +269,22 @@ button:hover {
 /* Cancel is the one button that is not an answer, so it gets the
    dark header color instead of orange. */
 #modal-cancel {
+  background: #222;
+}
+
+/* The street view window: same shell as the check-in modal, only
+   wider, because the frame inside it needs the room. */
+.streetview-box {
+  max-width: 640px;
+}
+
+#streetview-frame {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  margin-top: 10px;
+}
+
+#streetview-close {
   background: #222;
 }
