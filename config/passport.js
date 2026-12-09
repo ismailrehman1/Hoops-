@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This file teaches passport how login works in this app. Passport is
   the login library; a "strategy" is one way of logging in. Ours is
   the local strategy: an email and a password typed into our own form

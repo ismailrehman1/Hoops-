@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This file is the map for the PAGES of the app plus the health
   check. A route is just an address and the worker (controller) it
   points at. The API routes live in their own files (routes/parks.js,

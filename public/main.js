@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This is the only JavaScript that runs in the browser, and it only
   runs on the courts page. The server already built the cards, so
   this file has just three jobs:

@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This is the User model: the shape of one account, and the rules
   that protect its password. A model is the part of the app that owns
   one kind of data. Users live in MongoDB (unlike reports, which live

@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   One route: GET /api/parks answers with every court as JSON,
   each court carrying its current reported level.
 */

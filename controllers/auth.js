@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This controller handles everything about accounts: the login and
   sign up PAGES, the form posts those pages send, and the older JSON
   API versions of the same jobs.

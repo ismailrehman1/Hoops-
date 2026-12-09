@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This controller handles ONE job: a logged-in player checks in at a
   court and reports how busy it is. (A controller is the worker a route
   points at. The route is the address, the controller does the work.)

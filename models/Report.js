@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   A "report" is one player at one court saying how busy that court is
   right now. This file is the model for reports. (A model is the part
   of the app that owns one kind of data and the rules for it.)

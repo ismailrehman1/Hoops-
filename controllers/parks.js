@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This controller answers GET /api/parks with JSON: every court, plus
   the level players currently report for it.
 

@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This controller handles the home page and the health check.
 
   getHealth: a tiny JSON answer that proves the server is up.

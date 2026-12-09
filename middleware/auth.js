@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   Middleware is code that runs in the middle, between the request
   arriving and the controller doing its work. These two are guards
   that routes can reuse: the route names the guard, the guard runs

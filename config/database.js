@@ -1,6 +1,4 @@
 /*
-  PSEUDOCODE: what this file does, in plain words.
-
   This file opens the connection to MongoDB, the database where the
   user accounts live. server.js calls connectDB() once at startup.
   If the connection fails, the error is printed and the server keeps
