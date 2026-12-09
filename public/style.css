@@ -25,17 +25,22 @@ header {
   padding: 12px 16px;
 }
 
-header h1 {
-  display: inline-block;
-  margin: 0;
+header h1,
+.box h2,
+.page-title {
   font-family: "King Commando Rotate", "Black Ops One", Arial, sans-serif;
-  font-size: 32px;
   font-weight: 400;
   line-height: 1.1;
   background: linear-gradient(90deg, #F26B1D 10%, #111111 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+header h1 {
+  display: inline-block;
+  margin: 0;
+  font-size: 32px;
 }
 
 header p {
@@ -131,14 +136,7 @@ input:focus-visible {
 
 .page-title {
   margin: 0 0 16px 0;
-  font-family: "King Commando Rotate", "Black Ops One", Arial, sans-serif;
   font-size: clamp(34px, 6vw, 48px);
-  font-weight: 400;
-  line-height: 1.1;
-  background: linear-gradient(90deg, #F26B1D 10%, #111111 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 #search {
@@ -406,14 +404,7 @@ form {
 .box h2 {
   display: inline-block;
   margin: 0 0 14px 0;
-  font-family: "King Commando Rotate", "Black Ops One", Arial, sans-serif;
   font-size: 30px;
-  font-weight: 400;
-  line-height: 1.1;
-  background: linear-gradient(90deg, #F26B1D 10%, #111111 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .box label {
