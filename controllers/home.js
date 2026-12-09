@@ -65,7 +65,7 @@ exports.getCourtsPage = (req, res) => {
       directionsUrl:
         "https://www.google.com/maps/dir/?api=1&destination=" + park.lat + "," + park.lng,
       streetViewEmbedUrl:
-        "https://maps.google.com/maps?q=&layer=c&cbll=" + park.lat + "," + park.lng + "&output=svembed",
+        "https://maps.google.com/maps?q=&layer=c&cbll=" + park.lat + "," + park.lng + "&cbp=11,0,0,0,0&output=svembed",
       // One lowercase string per card, so the browser search box can
       // match name, borough, or cross streets and hide the rest.
       searchText: (park.name + " " + park.neighborhood + " " + park.location).toLowerCase(),
